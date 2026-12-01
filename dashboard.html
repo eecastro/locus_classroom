@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Locus of Control: Class Dashboard</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #EEF2F5;
+    --surface: #FFFFFF;
+    --ink: #18212F;
+    --muted: #556072;
+    --line: #D3DAE3;
+    --sel: #E4EAF2;
+    --int: #2B50C8;
+    --int-soft: #E2E8FA;
+    --ext: #C08200;
+    --ext-text: #855800;
+    --ext-soft: #F6EBD3;
+    --focus: #2B50C8;
+    --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --display: "Bricolage Grotesque", "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #11161F;
+      --surface: #1A222E;
+      --ink: #E8EDF3;
+      --muted: #9CA8B8;
+      --line: #2D3848;
+      --sel: #263244;
+      --int: #86A2FF;
+      --int-soft: #222E52;
+      --ext: #F0B43C;
+      --ext-text: #F3C065;
+      --ext-soft: #3A2E15;
+      --focus: #86A2FF;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #11161F;
+    --surface: #1A222E;
+    --ink: #E8EDF3;
+    --muted: #9CA8B8;
+    --line: #2D3848;
+    --sel: #263244;
+    --int: #86A2FF;
+    --int-soft: #222E52;
+    --ext: #F0B43C;
+    --ext-text: #F3C065;
+    --ext-soft: #3A2E15;
+    --focus: #86A2FF;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1rem; line-height: 1.55; }
+  .wrap { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; }
+  h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; }
+  h2 { font-size: 1.4rem; font-weight: 600; margin: 2.5rem 0 0.5rem; }
+  h3 { font-size: 1.05rem; font-weight: 600; }
+  p { margin: 0 0 0.9rem; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.92rem; }
+  .eyebrow { color: var(--muted); font-size: 0.95rem; margin-bottom: 2rem; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.2rem; margin: 1.5rem 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+  input[type="password"] {
+    font: inherit; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line);
+    border-radius: 10px; padding: 0.6rem 0.8rem; min-width: 14rem; flex: 1;
+  }
+  .btn {
+    font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 0.7rem 1.3rem;
+    background: var(--ink); color: var(--bg); cursor: pointer;
+  }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .status { min-height: 1.4em; margin: 0.6rem 0 0; color: var(--muted); font-size: 0.95rem; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.8rem; margin-top: 1rem; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1rem; }
+  .card .big { font-family: var(--display); font-weight: 800; font-size: 2.3rem; line-height: 1; letter-spacing: -0.02em; }
+  .card .lbl { color: var(--muted); font-size: 0.9rem; margin-top: 0.4rem; }
+
+  .hist { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; align-items: end; height: 10rem;
+    border-bottom: 1px solid var(--line); margin-top: 0.5rem; }
+  .hist div { background: linear-gradient(180deg, var(--ext), var(--int)); border-radius: 3px 3px 0 0; min-height: 0; }
+  .hist-labels { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; font-size: 0.72rem; color: var(--muted); text-align: center; margin-top: 0.3rem; }
+  .hist-labels span { overflow: visible; }
+  .scale-note { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-top: 0.3rem; }
+
+  .bar-row { display: grid; grid-template-columns: minmax(7rem, 14rem) 1fr 6rem; gap: 0.8rem; align-items: center; padding: 0.5rem 0; border-bottom: 1px dashed var(--line); }
+  .bar-row:last-child { border-bottom: 0; }
+  .track { height: 12px; border-radius: 999px; background: var(--int-soft); overflow: hidden; }
+  .track span { display: block; height: 100%; background: var(--ext); border-radius: 999px; }
+  .num { text-align: right; font-size: 0.92rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .item-text { font-size: 0.9rem; color: var(--muted); margin-top: 0.15rem; }
+  .pair { font-weight: 700; }
+  @media (max-width: 36rem) {
+    .bar-row { grid-template-columns: 1fr 4.5rem; }
+    .bar-row .track { grid-column: 1 / -1; grid-row: 2; }
+  }
+
+  .notes li { margin-bottom: 0.5rem; }
+  .notes { padding-left: 1.2rem; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="eyebrow">Psych 100 · Locus of control activity · Teacher view</div>
+  <h1>Class results</h1>
+  <p class="muted" style="margin-top:0.5rem">Aggregated from anonymous submissions. No names are stored or shown.</p>
+
+  <section class="panel" aria-labelledby="loadHead">
+    <h2 id="loadHead" style="margin-top:0">Load results</h2>
+    <div class="row">
+      <input type="password" id="keyInput" placeholder="Teacher key" autocomplete="off" aria-label="Teacher key">
+      <button class="btn" id="loadBtn" type="button">Load results</button>
+      <button class="btn ghost" id="refreshBtn" type="button" hidden>Refresh</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+  </section>
+
+  <div id="dash" hidden>
+    <section aria-labelledby="sumHead">
+      <h2 id="sumHead">Overview</h2>
+      <div class="cards">
+        <div class="card"><div class="big" id="sN">0</div><div class="lbl">Responses</div></div>
+        <div class="card"><div class="big" id="sMean">–</div><div class="lbl" id="sMeanLbl">Class mean score (0–23)</div></div>
+        <div class="card"><div class="big" id="sMed">–</div><div class="lbl">Median score</div></div>
+        <div class="card"><div class="big" id="sRange">–</div><div class="lbl">Lowest to highest</div></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="distHead">
+      <h2 id="distHead">Score distribution</h2>
+      <p class="small muted">Each bar is the number of students with that score. Lower is more internal; higher is more external.</p>
+      <div class="hist" id="hist" role="img"></div>
+      <div class="hist-labels" id="histLabels" aria-hidden="true"></div>
+      <div class="scale-note"><span>0 · most internal</span><span>23 · most external</span></div>
+    </section>
+
+    <section aria-labelledby="cmpHead">
+      <h2 id="cmpHead">Compared with national norms</h2>
+      <p id="cmpText"></p>
+      <p class="small muted">Norms are US college student means from Twenge, Zhang &amp; Im (2004): 8.7 in 1960 and 12.0 in 2002. The 95% range is an estimate of where the true class mean likely falls, given how many students responded. Treat small classes with caution.</p>
+    </section>
+
+    <section aria-labelledby="bandHead">
+      <h2 id="bandHead">Score bands</h2>
+      <div id="bands"></div>
+    </section>
+
+    <section aria-labelledby="domHead">
+      <h2 id="domHead">Where students feel external</h2>
+      <p class="small muted">Share of scored choices in each area that were the external statement, pooled across all students.</p>
+      <div id="domains"></div>
+    </section>
+
+    <section aria-labelledby="itemHead">
+      <h2 id="itemHead">Pair by pair</h2>
+      <p class="small muted">Share of students who chose the external statement in each scored pair, most external first. Good for discussion: a pair that splits the class evenly, or one most students agree on, is worth talking about.</p>
+      <div id="items"></div>
+    </section>
+
+    <section aria-labelledby="noteHead">
+      <h2 id="noteHead">Reading these results</h2>
+      <ul class="notes small">
+        <li>The wording is a classroom adaptation of Rotter’s scale and has not been validated. Results show how this class answered this version, not a clinical or research finding.</li>
+        <li>The forced choice means every pair is a trade-off. A student who agrees with both statements still had to pick one.</li>
+        <li>Domain and pair results come from only a few items each, so they are for discussion rather than reliable subscales.</li>
+        <li>Scores here are recalculated from the stored answers using the same scoring rules as the student page.</li>
+      </ul>
+    </section>
+
+    <div class="btn-row">
+      <button class="btn ghost" id="csvBtn" type="button">Download anonymous CSV</button>
+    </div>
+  </div>
+</main>
+
+<script src="items.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY_STORE = "locusTeacherKey";
+  var rawRows = null;
+  var lastKey = "";
+
+  // Same cut-offs as bandFor() in index.html.
+  var BANDS = [
+    { max: 5, label: "Strongly internal" },
+    { max: 9, label: "Leaning internal" },
+    { max: 13, label: "Middle of the range" },
+    { max: 17, label: "Leaning external" },
+    { max: 23, label: "Strongly external" }
+  ];
+
+  var PATTERN = new RegExp("^[ab]{" + ITEMS.length + "}$");
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function pct(part, whole) { return whole ? Math.round(part / whole * 100) : 0; }
+  function fmt(x) { return x.toFixed(1); }
+
+  function setStatus(msg) { $("status").textContent = msg; }
+
+  function rememberKey(key) {
+    try { sessionStorage.setItem(KEY_STORE, key); } catch (e) { /* private window: skip */ }
+  }
+  function recallKey() {
+    try { return sessionStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; }
+  }
+
+  // Scores one response string. Returns null if the string isn't 29 a/b letters.
+  function scoreOne(answers) {
+    var score = 0;
+    var ext = [];
+    ITEMS.forEach(function (it, i) {
+      var isExt = it.ext !== null && answers.charAt(i) === it.ext;
+      ext[i] = isExt;
+      if (isExt) score++;
+    });
+    return { score: score, ext: ext };
+  }
+
+  function analyze(rows) {
+    var valid = rows.filter(function (r) { return PATTERN.test(r.answers); });
+    var n = valid.length;
+    var scores = [];
+    var hist = [];
+    for (var s = 0; s <= 23; s++) hist.push(0);
+    var itemExt = ITEMS.map(function () { return 0; });
+    var itemN = ITEMS.map(function () { return 0; });
+    var dom = {};
+    DOMAINS.forEach(function (d) { dom[d.key] = { ext: 0, n: 0 }; });
+    var bands = BANDS.map(function () { return 0; });
+
+    valid.forEach(function (r) {
+      var one = scoreOne(r.answers);
+      scores.push(one.score);
+      hist[one.score]++;
+      var b = 0;
+      while (one.score > BANDS[b].max) b++;
+      bands[b]++;
+      ITEMS.forEach(function (it, i) {
+        if (it.ext === null) return;
+        itemN[i]++;
+        dom[it.d].n++;
+        if (one.ext[i]) { itemExt[i]++; dom[it.d].ext++; }
+      });
+    });
+
+    var mean = 0, sd = 0, median = 0;
+    if (n) {
+      mean = scores.reduce(function (a, b) { return a + b; }, 0) / n;
+      if (n > 1) {
+        var ss = scores.reduce(function (a, x) { return a + (x - mean) * (x - mean); }, 0);
+        sd = Math.sqrt(ss / (n - 1));
+      }
+      var sorted = scores.slice().sort(function (a, b) { return a - b; });
+      var mid = Math.floor(n / 2);
+      median = n % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+    }
+    return {
+      n: n, invalid: rows.length - n, valid: valid, mean: mean, sd: sd, median: median,
+      min: n ? Math.min.apply(null, scores) : null, max: n ? Math.max.apply(null, scores) : null,
+      hist: hist, bands: bands, itemExt: itemExt, itemN: itemN, dom: dom
+    };
+  }
+
+  function renderOverview(a) {
+    $("sN").textContent = a.n;
+    if (!a.n) {
+      $("sMean").textContent = "–"; $("sMed").textContent = "–"; $("sRange").textContent = "–";
+      $("cmpText").textContent = "No valid responses yet.";
+      return;
+    }
+    $("sMean").textContent = fmt(a.mean);
+    $("sMed").textContent = a.median % 1 ? a.median.toFixed(1) : String(a.median);
+    $("sRange").textContent = a.min + "–" + a.max;
+    if (a.n > 1) {
+      var half = 1.96 * a.sd / Math.sqrt(a.n);
+      $("sMeanLbl").textContent = "Class mean score (0–23). 95% range " +
+        fmt(Math.max(0, a.mean - half)) + " to " + fmt(Math.min(23, a.mean + half));
+    } else {
+      $("sMeanLbl").textContent = "Class mean score (0–23). One response, so no range yet.";
+    }
+
+    var d60 = a.mean - NORMS.m1960, d02 = a.mean - NORMS.m2002;
+    function dir(d) { return Math.abs(d) < 0.5 ? "about the same as" : d > 0 ? "above" : "below"; }
+    $("cmpText").textContent =
+      "The class mean of " + fmt(a.mean) + " is " + dir(d60) + " the 1960 average (" + NORMS.m1960.toFixed(1) +
+      ") and " + dir(d02) + " the 2002 average (" + NORMS.m2002.toFixed(1) + ").";
+  }
+
+  function renderHistogram(a) {
+    var hist = $("hist"), labels = $("histLabels");
+    hist.textContent = ""; labels.textContent = "";
+    var max = Math.max.apply(null, a.hist.concat([1]));
+    a.hist.forEach(function (count, s) {
+      var bar = el("div");
+      bar.style.height = (count / max * 100) + "%";
+      bar.style.visibility = count ? "visible" : "hidden";
+      bar.title = "Score " + s + ": " + count + (count === 1 ? " student" : " students");
+      hist.appendChild(bar);
+      labels.appendChild(el("span", "", s % 5 === 0 || s === 23 ? String(s) : ""));
+    });
+    hist.setAttribute("aria-label", "Histogram of " + a.n + " scores. Most common score: " +
+      (a.hist.indexOf(max) === -1 ? "none" : a.hist.indexOf(max)) + ".");
+  }
+
+  function renderBands(a) {
+    var box = $("bands");
+    box.textContent = "";
+    BANDS.forEach(function (b, i) {
+      var row = el("div", "bar-row");
+      row.appendChild(el("span", "", b.label));
+      var track = el("div", "track");
+      var fill = el("span");
+      fill.style.width = pct(a.bands[i], a.n) + "%";
+      track.appendChild(fill);
+      row.appendChild(track);
+      row.appendChild(el("span", "num", a.bands[i] + " (" + pct(a.bands[i], a.n) + "%)"));
+      box.appendChild(row);
+    });
+  }
+
+  function renderDomains(a) {
+    var box = $("domains");
+    box.textContent = "";
+    DOMAINS.forEach(function (d) {
+      var v = a.dom[d.key];
+      var row = el("div", "bar-row");
+      row.appendChild(el("span", "", d.label));
+      var track = el("div", "track");
+      var fill = el("span");
+      fill.style.width = pct(v.ext, v.n) + "%";
+      track.appendChild(fill);
+      track.setAttribute("role", "img");
+      track.setAttribute("aria-label", pct(v.ext, v.n) + " percent external");
+      row.appendChild(track);
+      row.appendChild(el("span", "num", a.n ? pct(v.ext, v.n) + "% external" : "–"));
+      box.appendChild(row);
+    });
+  }
+
+  function renderItems(a) {
+    var box = $("items");
+    box.textContent = "";
+    var rows = [];
+    ITEMS.forEach(function (it, i) {
+      if (it.ext === null) return;
+      rows.push({ i: i, p: pct(a.itemExt[i], a.itemN[i]), count: a.itemExt[i], n: a.itemN[i] });
+    });
+    rows.sort(function (x, y) { return y.p - x.p || x.i - y.i; });
+    rows.forEach(function (r) {
+      var it = ITEMS[r.i];
+      var extText = it.ext === "a" ? it.a : it.b;
+      var row = el("div", "bar-row");
+      var label = el("div");
+      label.appendChild(el("div", "pair", "Pair " + (r.i + 1)));
+      label.appendChild(el("div", "item-text", "External: " + extText));
+      row.appendChild(label);
+      var track = el("div", "track");
+      var fill = el("span");
+      fill.style.width = r.p + "%";
+      track.appendChild(fill);
+      track.setAttribute("role", "img");
+      track.setAttribute("aria-label", r.p + " percent chose the external statement");
+      row.appendChild(track);
+      row.appendChild(el("span", "num", a.n ? r.p + "% (" + r.count + " of " + r.n + ")" : "–"));
+      box.appendChild(row);
+    });
+  }
+
+  function render() {
+    var a = analyze(rawRows);
+    renderOverview(a);
+    renderHistogram(a);
+    renderBands(a);
+    renderDomains(a);
+    renderItems(a);
+    $("dash").hidden = false;
+    $("refreshBtn").hidden = false;
+    $("csvBtn").disabled = a.n === 0;
+    lastAnalysis = a;
+    var msg = "Loaded " + a.n + (a.n === 1 ? " response." : " responses.");
+    if (a.invalid) msg += " Skipped " + a.invalid + " malformed row(s).";
+    setStatus(msg);
+  }
+  var lastAnalysis = null;
+
+  function load() {
+    var key = $("keyInput").value.trim() || lastKey;
+    if (!RESULTS_ENDPOINT) {
+      setStatus("Results collection isn’t set up yet. Paste the Apps Script URL into RESULTS_ENDPOINT in items.js.");
+      return;
+    }
+    if (!key) { setStatus("Enter your teacher key."); return; }
+    setStatus("Loading…");
+    $("loadBtn").disabled = true;
+    fetch(RESULTS_ENDPOINT + "?key=" + encodeURIComponent(key))
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (!data.ok) {
+          setStatus(data.error === "unauthorized" ? "That key didn’t work." : "The server reported an error.");
+          return;
+        }
+        lastKey = key;
+        rememberKey(key);
+        rawRows = data.rows;
+        render();
+      })
+      .catch(function () {
+        setStatus("Couldn’t reach the results server. Check the URL and your connection.");
+      })
+      .then(function () { $("loadBtn").disabled = false; });
+  }
+
+  function downloadCSV() {
+    if (!lastAnalysis || !lastAnalysis.n) return;
+    var lines = ["submitted_at,score,answers"];
+    rawRows.filter(function (r) { return PATTERN.test(r.answers); }).forEach(function (r) {
+      lines.push(r.timestamp + "," + scoreOne(r.answers).score + "," + r.answers);
+    });
+    var blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv" });
+    var url = URL.createObjectURL(blob);
+    var a = el("a");
+    a.href = url;
+    a.download = "locus-results-anonymous.csv";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1000);
+  }
+
+  $("loadBtn").addEventListener("click", load);
+  $("refreshBtn").addEventListener("click", load);
+  $("csvBtn").addEventListener("click", downloadCSV);
+  $("keyInput").addEventListener("keydown", function (e) { if (e.key === "Enter") load(); });
+
+  var saved = recallKey();
+  if (saved) { lastKey = saved; $("keyInput").value = ""; load(); }
+  if (!RESULTS_ENDPOINT) setStatus("Results collection isn’t set up yet. Paste the Apps Script URL into RESULTS_ENDPOINT in items.js.");
+})();
+</script>
+</body>
+</html>

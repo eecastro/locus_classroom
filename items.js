@@ -2,7 +2,7 @@
 // Loaded by index.html (student questionnaire) and dashboard.html (teacher view).
 
 // Paste the Apps Script web app URL here to collect anonymous results. Leave "" to turn collection off.
-var RESULTS_ENDPOINT = "";
+var RESULTS_ENDPOINT = "https://script.google.com/macros/s/AKfycbw1t3Z9ntpLJIRVh1eDPv8ik8TBhLHEKCf74nQ-rjwa6RdYtcIy_8dgBBqHWmPtUiKc/exec";
 
 // Each item: a, b = statements; ext = which option is the external choice ("a" or "b"), or null for filler; d = domain.
 var ITEMS = [
